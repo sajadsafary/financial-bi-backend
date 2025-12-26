@@ -43,10 +43,11 @@ func main() {
 // apiMain function for API server
 //
 
-// @securityDefinitions.apikey	Bearer
-// @in							header
-// @name						Authorization
-// @externalDocs.description	Repository
+//	@securityDefinitions.apikey	Bearer
+//	@in							header
+//	@name						Authorization
+//	@externalDocs.description	Repository
+//
 // tou@externalDocs.url			https://gitlab.ecoex.ir/phinix/finance/backend
 func apiMain(app *bootstrap.Bootstrap) {
 	s := server.New(app.Env, app.Echo, app.DB)

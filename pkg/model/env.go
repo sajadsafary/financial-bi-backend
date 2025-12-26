@@ -1,15 +1,16 @@
 package model
 
 import (
-	"github.com/go-viper/mapstructure/v2"
-	"github.com/joho/godotenv"
-	"github.com/shopspring/decimal"
-	"github.com/sirupsen/logrus"
 	"log"
 	"os"
 	"reflect"
 	"strings"
 	"time"
+
+	"github.com/go-viper/mapstructure/v2"
+	"github.com/joho/godotenv"
+	"github.com/shopspring/decimal"
+	"github.com/sirupsen/logrus"
 
 	"github.com/spf13/viper"
 )

@@ -4,6 +4,9 @@ import (
 	"financial-bi/docs"
 	"financial-bi/pkg/api/route"
 	"financial-bi/pkg/model"
+
+	userController "financial-bi/pkg/api/controller/user"
+
 	"github.com/labstack/echo/v4"
 	"github.com/sirupsen/logrus"
 
@@ -19,7 +22,7 @@ type Server struct {
 
 func New(env *model.Env, echo *echo.Echo, db *gorm.DB) *Server {
 	store := NewStore(env, db)
-	//logic := NewLogic(env, store)
+	logic := NewLogic(env, store)
 
 	return &Server{
 		env:   env,
@@ -27,6 +30,12 @@ func New(env *model.Env, echo *echo.Echo, db *gorm.DB) *Server {
 		store: store,
 		router: &route.Route{
 			Root: &route.Root{},
+			Shop: &route.Shop{
+				UserC: userController.NewShop(logic.Shop),
+			},
+			Product: &route.Product{
+				UserC: userController.NewProduct(logic.Product),
+			},
 		},
 	}
 }

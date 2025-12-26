@@ -2,6 +2,7 @@
 package main
 
 import (
+	"financial-bi/pkg/model"
 	"os"
 
 	"gorm.io/gen"
@@ -19,42 +20,10 @@ func main() {
 
 	// Generate basic type-safe DAO API for struct
 	g.ApplyBasic(
-	//model.User{},
-	//model.Profile{},
-	//model.RefreshToken{},
-	//model.Bank{},
-	//model.BankCard{},
-	//model.CasbinRule{},
-	//model.Asset{},
-	//model.Wallet{},
-	//model.SubTransaction{},
-	//model.MainTransaction{},
-	//model.AssetPriceHistory{},
-	//model.SilverChart{},
-	//model.TreasurerOrder{},
-	//model.DigitalSilverConfig{},
-	//model.DigitalSilverOrder{},
-	//model.Payment{},
-	//model.PhysicalProduct{},
-	//model.DeliverySchedule{},
-	//model.Holiday{},
-	//model.SilverPriceConfig{},
-	//model.PhysicalOrder{},
-	//model.PhysicalOrderItem{},
-	//model.SilverPriceAlertConfig{},
-	//model.PhysicalProductHistory{},
-	//model.Province{},
-	//model.City{},
-	//model.Address{},
-	//model.LimitedLogs{},
-	//model.Shipper{},
-	//model.Shipment{},
-	//model.ContactSupport{},
-	//model.ReconcileCashFlow{},
-	//model.ReconciliationCheckStatus{},
-	//model.ReconciliationAlertConfig{},
-	//model.DiscountCode{},
-	//model.WalletOperation{},
+		model.Shop{},
+		model.Product{},
+		model.Invoice{},
+		model.InvoiceItem{},
 	)
 
 	// Generate the code

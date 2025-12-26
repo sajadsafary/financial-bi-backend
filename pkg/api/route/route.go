@@ -11,11 +11,15 @@ import (
 )
 
 type Route struct {
-	Root *Root
+	Root    *Root
+	Shop    *Shop
+	Product *Product
 }
 
 func (r *Route) UserRoutes(v1 *echo.Group) {
 	r.Root.user(v1)
+	r.Shop.user(v1.Group("/shops"))
+	r.Product.user(v1.Group("/products"))
 }
 
 func (r *Route) SwaggerRoute(
